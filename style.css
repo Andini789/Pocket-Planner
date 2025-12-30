@@ -1,0 +1,258 @@
+body {
+  font-family: system-ui, sans-serif;
+  background: #f8fafc;
+  color: #1e293b;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 280px;
+  background: #ffffff;
+  border-right: 1px solid #e2e8f0;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.logo { 
+  font-size: 2rem;
+  font-weight: bold;
+  color: #2563eb; 
+}
+
+.greeting {
+  font-size: 1.1rem;
+  color: #475569;
+}
+
+.budget-box { 
+  background: #eff6ff; 
+  color: #1d4ed8; 
+  padding: 1rem;
+  border-radius: 0.75rem;
+  font-size: 1.2rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+nav a {
+  display: block;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 0.5rem;
+  color: #64748b;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+nav a:hover, nav a.active { 
+  background: #eff6ff; 
+  color: #2563eb; 
+}
+
+.logout {
+  margin-top: auto;
+  color: #dc2626;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1200px;
+}
+
+h1 {
+  font-size: 2.5rem;
+  color: #1e293b;
+  margin-bottom: 2rem;
+}
+
+.top-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.card h3 {
+  margin-top: 0;
+  color: #1e293b;
+  font-size: 1.3rem;
+}
+
+label {
+  display: block;
+  margin: 1rem 0 0.5rem;
+  font-weight: 500;
+  color: #374151;
+}
+
+input, select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+}
+
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 1rem;
+}
+
+button:hover { 
+  background: #1d4ed8; 
+}
+
+.progress-bar { 
+  height: 1.5rem;
+  background: #e2e8f0; 
+  border-radius: 0.75rem;
+  overflow: hidden;
+  margin: 1rem 0;
+}
+
+.fill { 
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, #0ea5e9);
+  transition: width 0.4s ease, background 0.3s;
+  border-radius: 0.75rem;
+}
+
+.warning { 
+  background: #fee2e2; 
+  color: #b91c1c; 
+  border: 1px solid #fecaca; 
+  padding: 1rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+  margin: 1.5rem 0;
+}
+
+.file-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+/* Category Summary Boxes */
+.category-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.category-box {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  text-align: center;
+}
+
+.category-box h4 {
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+}
+
+.category-box .amount {
+  font-size: 1.8rem;
+  font-weight: bold;
+  margin: 0.5rem 0;
+}
+
+.category-box .percent {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.category-box .mini-progress {
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 0.8rem;
+}
+
+.category-box .mini-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+
+/* Category Colors */
+.cat-food { color: #f59e0b; }
+.cat-food .mini-fill { background: #f59e0b; }
+
+.cat-transport { color: #10b981; }
+.cat-transport .mini-fill { background: #10b981; }
+
+.cat-health { color: #ef4444; }
+.cat-health .mini-fill { background: #ef4444; }
+
+.cat-other { color: #8b5cf6; }
+.cat-other .mini-fill { background: #8b5cf6; }
+
+/* Expense Cards */
+#expenseList {
+  display: grid;
+  gap: 1rem;
+}
+
+.expense-item {
+  background: white;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-left: 5px solid;
+}
+
+.expense-item.food { border-left-color: #f59e0b; }
+.expense-item.transport { border-left-color: #10b981; }
+.expense-item.health { border-left-color: #ef4444; }
+.expense-item.other { border-left-color: #8b5cf6; }
+
+.expense-item strong {
+  font-size: 1.2rem;
+}
+
+.reset-btn { 
+  background: #dc2626; 
+  margin-top: 2rem;
+}
+
+.reset-btn:hover { 
+  background: #b91c1c; 
+}
+
+.hidden { display: none; }

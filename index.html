@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pocket Planner - Essential Budget Helper</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <div class="logo">Pocket</div>
+      <div class="greeting">Welcome, Andini</div>
+      <div class="budget-box">
+        Your monthly budget<br>
+        <strong>RM2 000.00</strong>
+      </div>
+      <nav>
+        <a href="#" class="active">🪙 Budget</a>
+        <a href="#">📊 Expenses</a>
+        <a href="#">📈 Analytics</a>
+        <a href="#">🎯 Goals</a>
+      </nav>
+      <a href="#" class="logout">➡️ Log out</a>
+    </aside>
+
+    <main class="main-content">
+      <h1>Pocket Planner</h1>
+
+      <div class="top-cards">
+        <div class="card budget-setup">
+          <h3>Budget Setup</h3>
+          <label>Budget period</label>
+          <select id="period">
+            <option>Monthly</option>
+            <option>Weekly</option>
+            <option>Daily</option>
+          </select>
+          <label>Budget amount</label>
+          <input type="number" id="budgetAmount" placeholder="e.g. 2000" min="0" step="0.01"/>
+          <button id="setBudget">Set budget</button>
+        </div>
+
+        <div class="card budget-usage">
+          <h3>Budget Usage</h3>
+          <div class="progress-bar">
+            <div id="progressFill" class="fill"></div>
+          </div>
+          <div class="totals">
+            <div>Total Spent: <span id="totalSpent">RM0</span></div>
+            <div>Remaining: <span id="remaining">RM0</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card add-expense">
+        <h3>Add Expenses</h3>
+        <form id="expenseForm">
+          <label>Date</label>
+          <input type="date" id="date" required/>
+
+          <label>Amount</label>
+          <input type="number" id="amount" placeholder="0.00" min="0.01" step="0.01" required/>
+
+          <label>Category</label>
+          <select id="category" required>
+            <option value="">Select</option>
+            <option>Food</option>
+            <option>Transport</option>
+            <option>Health</option>
+            <option>Other</option>
+          </select>
+
+          <label>Remarks</label>
+          <input type="text" id="remarks" placeholder="e.g. Groceries"/>
+
+          <div class="file-row">
+            <div>
+              <label>Bill / Receipt (Optional)</label>
+              <input type="file" accept="image/*,.pdf"/>
+            </div>
+            <div>
+              <label>Picture (Optional)</label>
+              <input type="file" accept="image/*"/>
+            </div>
+          </div>
+
+          <button type="submit" id="addExpense">Add Expense</button>
+        </form>
+      </div>
+
+      <div class="warning hidden" id="overspendWarning">STOP! You spent too much!</div>
+
+      <div id="expenseList"></div>
+
+      <button id="resetData" class="reset-btn">Reset All Data</button>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
